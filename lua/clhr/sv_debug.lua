@@ -20,8 +20,6 @@ local clhr_debug_reveal_cone = CreateConVar(
 local clhr_debug_hitbox_limit = GetConVar("clhr_debug_hitbox_limit")
 local clhr_debug_nearby_limit = GetConVar("clhr_debug_nearby_limit")
 
-local ENT_INDEX_BITS = CLHR.ENT_INDEX_BITS
-
 local rad, cos, floor, Clamp = math.rad, math.cos, math.floor, math.Clamp
 local band = bit.band
 
@@ -141,7 +139,7 @@ local function write_captured_hitboxes(hboxes)
 end
 
 local function write_entity_snapshot(ent, was_hit, hit_group_set, ref_pos)
-	net.WriteUInt(ent:EntIndex(), ENT_INDEX_BITS)
+	net.WriteUInt(ent:EntIndex(), MAX_EDICT_BITS)
 	net.WriteBool(was_hit and true or false)
 	net.WriteVector(ent:GetPos())
 	net.WriteVector(ent:OBBMins())
@@ -233,7 +231,7 @@ local function send_shot_report(attacker, cmd_num, bucket)
 	for i = 1, pellet_count do
 		local p = bucket.pellets[i]
 		net.WriteVector(p.hit_pos)
-		net.WriteUInt(IsValid(p.ent) and p.ent:EntIndex() or 0, ENT_INDEX_BITS)
+		net.WriteUInt(IsValid(p.ent) and p.ent:EntIndex() or 0, MAX_EDICT_BITS)
 		net.WriteUInt(Clamp(p.group, 0, 31), 5)
 		net.WriteUInt(Clamp(floor(p.damage or 0), 0, 65535), 16)
 	end
@@ -245,7 +243,7 @@ local function send_shot_report(attacker, cmd_num, bucket)
 		local snap = scene[i]
 		local rec = ent_hits[snap.ent_idx]
 
-		net.WriteUInt(snap.ent_idx, ENT_INDEX_BITS)
+		net.WriteUInt(snap.ent_idx, MAX_EDICT_BITS)
 		net.WriteBool(rec ~= nil)
 		net.WriteVector(snap.position)
 		net.WriteVector(snap.mins)
@@ -281,7 +279,7 @@ function CLHR.NotifyDebugEvent(ply, cmd, vic, success, reason, hitpos)
 	net.Start("clhr_dbg_clhr", true)
 	net.WriteBool(success and true or false)
 	net.WriteUInt(cmd or 0, 31)
-	net.WriteUInt(IsValid(vic) and vic:EntIndex() or 0, ENT_INDEX_BITS)
+	net.WriteUInt(IsValid(vic) and vic:EntIndex() or 0, MAX_EDICT_BITS)
 	net.WriteBool(hitpos ~= nil)
 
 	if hitpos then
