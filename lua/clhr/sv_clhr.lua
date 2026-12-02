@@ -32,9 +32,7 @@ include("clhr/sv_targets.lua")
 include("clhr/sv_validate.lua")
 include("clhr/sv_apply.lua")
 
-local maxply_bits = CLHR.maxply_bits
 local maxplayers = CLHR.maxplayers
-local ENT_INDEX_BITS = CLHR.ENT_INDEX_BITS
 local MAX_TRACE_LENGTH = CLHR.MAX_TRACE_LENGTH
 local MAX_PENDING_HITS = CLHR.MAX_PENDING_HITS
 
@@ -209,7 +207,7 @@ net.Receive("CLHR", function(_, ply)
 		local shots = net.ReadBool() and 1 + net.ReadUInt(5) or 0
 
 		local idx = lastidx and net.ReadBool() and lastidx
-			or 1 + net.ReadUInt(net.ReadBool() and ENT_INDEX_BITS or maxply_bits)
+			or 1 + net.ReadUInt(net.ReadBool() and MAX_EDICT_BITS or MAX_PLAYER_BITS)
 
 		local hbox = lasthbox and net.ReadBool() and lasthbox
 			or net.ReadUInt(net.ReadBool() and 31 or 5)

@@ -36,8 +36,6 @@ local convar_debug_targethitbox = CreateClientConVar(
 local clhr_enabled = GetConVar("clhr_enabled")
 local timescale = GetConVar("host_timescale")
 
-local ENT_INDEX_BITS = CLHR.ENT_INDEX_BITS
-
 local function has_auth()
 	return CLHR.HasDebugAccess(LocalPlayer())
 end
@@ -78,7 +76,7 @@ end
 
 local function read_entity_snapshot()
 	return {
-		index = net.ReadUInt(ENT_INDEX_BITS),
+		index = net.ReadUInt(MAX_EDICT_BITS),
 		hit = net.ReadBool(),
 		position = net.ReadVector(),
 		mins = net.ReadVector(),
@@ -100,7 +98,7 @@ net.Receive("clhr_dbg_shot", function()
 
 	for i = 1, pellet_count do
 		local hit_pos = net.ReadVector()
-		local hit_idx = net.ReadUInt(ENT_INDEX_BITS)
+		local hit_idx = net.ReadUInt(MAX_EDICT_BITS)
 		local hit_group = net.ReadUInt(5)
 		local damage = net.ReadUInt(16)
 
@@ -153,7 +151,7 @@ net.Receive("clhr_dbg_clhr", function()
 
 	local success = net.ReadBool()
 	local cmdNum = net.ReadUInt(31)
-	local vicIdx = net.ReadUInt(ENT_INDEX_BITS)
+	local vicIdx = net.ReadUInt(MAX_EDICT_BITS)
 	local has_hitpos = net.ReadBool()
 	local hitpos = has_hitpos and net.ReadVector() or nil
 	local reason = net.ReadString()
