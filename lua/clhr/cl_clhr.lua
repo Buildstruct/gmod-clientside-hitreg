@@ -1,9 +1,6 @@
 local CLHR = CLHR
 
 local clhr_subtick = GetConVar("clhr_subtick")
-
-local ENT_INDEX_BITS = CLHR.ENT_INDEX_BITS
-local maxply_bits = CLHR.maxply_bits
 local maxplayers = CLHR.maxplayers
 
 local function send2server(head)
@@ -41,10 +38,10 @@ local function send2server(head)
 		if vic ~= lastvic then
 			if isply then
 				net.WriteBool(false)
-				net.WriteUInt(vic, maxply_bits)
+				net.WriteUInt(vic, MAX_PLAYER_BITS)
 			else
 				net.WriteBool(true)
-				net.WriteUInt(vic, ENT_INDEX_BITS)
+				net.WriteUInt(vic, MAX_EDICT_BITS)
 			end
 
 			lastvic = vic

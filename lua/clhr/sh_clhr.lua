@@ -12,10 +12,7 @@ local CLHR = CLHR
 CLHR.MAX_TRACE_LENGTH = 56756
 CLHR.MAX_PENDING_HITS = 32
 CLHR.MAX_SHOTGUN_PELLETS = 32
-CLHR.ENT_INDEX_BITS = 13 -- MAX_EDICTS is 8192
-
-CLHR.maxply_bits = math.ceil(math.log(math.max(2, game.MaxPlayers())) / math.log(2))
-CLHR.maxplayers = 2 ^ CLHR.maxply_bits
+CLHR.maxplayers = game.MaxPlayers()
 
 local clhr_enabled = CreateConVar(
 	"clhr_enabled", "1", FCVAR_ARCHIVE + FCVAR_REPLICATED + FCVAR_NOTIFY,
